@@ -1,0 +1,41 @@
+step,month,orders,gmv
+"Raw rows, units converted",4,47886,20400902.240000002
+"Raw rows, units converted",5,47988,20433714.13
+"Raw rows, units converted",6,48543,20576617.53
+"Raw rows, units converted",7,53192,22661709.65
+"Raw rows, units converted",8,58681,25149272.85
+"Raw rows, units converted",9,61528,26488487.23
+"Raw rows, units converted",10,87434,34282656.89
+"Raw rows, units converted",11,93414,37021190.11
+Less exact duplicates,4,47583,20270203.83
+Less exact duplicates,5,47737,20327905.830000002
+Less exact duplicates,6,48265,20457326.27
+Less exact duplicates,7,52893,22534745.910000004
+Less exact duplicates,8,58309,24984484.61
+Less exact duplicates,9,61168,26329863.369999997
+Less exact duplicates,10,86918,34078129.13
+Less exact duplicates,11,92907,36822847.25
+"Less QA accounts, excluding S000",4,47541,20253193.21
+"Less QA accounts, excluding S000",5,47666,20295422.52
+"Less QA accounts, excluding S000",6,48179,20419547.380000003
+"Less QA accounts, excluding S000",7,52808,22496871.71
+"Less QA accounts, excluding S000",8,58192,24933633.11
+"Less QA accounts, excluding S000",9,61024,26267846.229999997
+"Less QA accounts, excluding S000",10,86753,34005731.66
+"Less QA accounts, excluding S000",11,92859,36800268.75
+Less store S000,4,47449,20212247.509999998
+Less store S000,5,47500,20224797.84
+Less store S000,6,47988,20336275.57
+Less store S000,7,52592,22401106.949999996
+Less store S000,8,57929,24816359.79
+Less store S000,9,60716,26141889.71
+Less store S000,10,86365,33838976.28
+Less store S000,11,92709,36734298.71
+Less cancelled orders,4,45572,19416703.060000002
+Less cancelled orders,5,45627,19425475.619999997
+Less cancelled orders,6,46042,19519289.07
+Less cancelled orders,7,50518,21530798.439999998
+Less cancelled orders,8,55624,23837705.25
+Less cancelled orders,9,58386,25137421.51
+Less cancelled orders,10,82858,32464024.0
+Less cancelled orders,11,89033,35266176.14
