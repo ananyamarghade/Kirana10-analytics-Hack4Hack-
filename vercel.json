@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "echo 'Skipping heavy pip install; using precomputed outputs and stdlib Python API'",
+  "buildCommand": "python3 -c \"import shutil, pathlib; p = pathlib.Path('public'); (p / 'outputs').mkdir(parents=True, exist_ok=True); (p / 'reports').mkdir(parents=True, exist_ok=True); shutil.copytree('outputs', p / 'outputs', dirs_exist_ok=True); shutil.copytree('reports', p / 'reports', dirs_exist_ok=True)\"",
+  "outputDirectory": "public"
+}

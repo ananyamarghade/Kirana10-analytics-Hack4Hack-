@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kirana10 Analytics — Hack4Hack Dashboard</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1f2937;
+      --border: #283548;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --danger: #f87171;
+      --success: #34d399;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand h1 { margin: 0; font-size: 1.4rem; letter-spacing: -0.02em; }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); background: #263244; }
+    .btn.primary { background: #0284c7; border-color: #0284c7; }
+    .btn.primary:hover { background: #0369a1; }
+
+    main { max-width: 1280px; margin: 0 auto; padding: 24px 20px 48px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .kpi .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .value { font-size: 1.55rem; font-weight: 700; margin-top: 6px; }
+    .kpi .sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .neg { color: var(--danger); }
+    .pos { color: var(--success); }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .tab {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 1.05rem; }
+    .card p.desc { margin: 0 0 14px; color: var(--muted); font-size: 0.86rem; }
+    .chart { width: 100%; height: 360px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; background: #0f172a; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge.ok { background: rgba(52,211,153,0.15); color: var(--success); }
+    .badge.flag { background: rgba(248,113,113,0.15); color: var(--danger); }
+
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Kirana10 Analytics — Unit Economics &amp; Operations</h1>
+      <p>Hack4Hack Round 1 • April–November 2026 (IST) • DuckDB-Verified Pipeline</p>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="/reports/board_report.pdf" target="_blank">Board Report (PDF)</a>
+      <a class="btn" href="/reports/answer_sheet.pdf" target="_blank">Answer Sheet (PDF)</a>
+      <a class="btn" href="/api" target="_blank">JSON API</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Clean Delivered Orders</div>
+        <div class="value">473,660</div>
+        <div class="sub">Apr–Nov 2026 (IST)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">October Net Revenue</div>
+        <div class="value">₹2,44,41,777</div>
+        <div class="sub">82,858 delivered orders</div>
+      </div>
+      <div class="kpi">
+        <div class="label">CM / Order (Sep → Nov)</div>
+        <div class="value"><span class="pos">₹18.13</span> → <span class="neg">-₹69.92</span></div>
+        <div class="sub">FEST50 impact: -₹83.40/order</div>
+      </div>
+      <div class="kpi">
+        <div class="label">DuckDB &amp; Invariant Checks</div>
+        <div class="value pos" id="kpi-checks">22 / 22 Passed</div>
+        <div class="sub">Independent SQL cross-check</div>
+      </div>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="overview">Overview &amp; Margin Bridge</button>
+      <button class="tab" data-tab="operations">Delivery SLAs &amp; Refunds</button>
+      <button class="tab" data-tab="growth">App Conversion &amp; CAC</button>
+      <button class="tab" data-tab="answers">Answer Sheet (A1–A10)</button>
+    </div>
+
+    <section id="overview" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Monthly Orders &amp; Contribution Margin</h2>
+          <p class="desc">Order volume nearly doubled from April to November while CM turned negative in October.</p>
+          <div id="chart-monthly" class="chart"></div>
+        </div>
+        <div class="card">
+          <h2>September → November Margin Bridge (per order)</h2>
+          <p class="desc">FEST50 discounts (-₹83.40/order) explain nearly the entire ₹88.05 drop.</p>
+          <div id="chart-bridge" class="chart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Monthly Metrics Summary</h2>
+        <div style="overflow-x:auto"><table id="tbl-monthly"></table></div>
+      </div>
+    </section>
+
+    <section id="operations" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Store B03 Weekly Late-Delivery Share</h2>
+          <p class="desc">Crossed 25% in the week beginning 07 Sep 2026; reached 68.60% in November.</p>
+          <div id="chart-late" class="chart"></div>
+        </div>
+        <div class="card">
+          <h2>Top Riders by Refund Rate</h2>
+          <p class="desc">4 flagged riders (RD1598, RD8567, RD9255, RD6214) show ~27–29% refund rates vs ~5% baseline.</p>
+          <div id="chart-riders" class="chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="growth" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Simpson's Paradox: App v4.9 vs v5.0 Conversion</h2>
+          <p class="desc">v5.0 wins in every city (+0.73 pp weighted), despite lower pooled conversion (7.73% vs 10.23%).</p>
+          <div id="chart-conversion" class="chart"></div>
+        </div>
+        <div class="card">
+          <h2>October Customer Acquisition Cost (CAC)</h2>
+          <p class="desc">Influencer CAC (₹3,711.42) is 32× higher than Referral (₹115.74).</p>
+          <div id="chart-cac" class="chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="answers" class="panel">
+      <div class="card">
+        <h2>Verified Challenge Answers (A1–A10)</h2>
+        <p class="desc">Cross-checked against DuckDB SQL in <code>outputs/validation_results.csv</code>.</p>
+        <div style="overflow-x:auto"><table id="tbl-answers"></table></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const MONTHS = {4:'Apr',5:'May',6:'Jun',7:'Jul',8:'Aug',9:'Sep',10:'Oct',11:'Nov'};
+    const LAYOUT_BASE = {
+      paper_bgcolor: 'rgba(0,0,0,0)',
+      plot_bgcolor: 'rgba(0,0,0,0)',
+      font: { color: '#e5e7eb', size: 12 },
+      margin: { t: 24, r: 20, b: 44, l: 56 },
+      xaxis: { gridcolor: '#1f2937' },
+      yaxis: { gridcolor: '#1f2937' }
+    };
+
+    function parseCSV(text) {
+      const rows = [];
+      let cur = [], field = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { field += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else field += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ',') { cur.push(field); field = ''; }
+          else if (ch === '\n' || (ch === '\r' && next === '\n')) {
+            if (ch === '\r') i++;
+            cur.push(field); rows.push(cur); cur = []; field = '';
+          } else field += ch;
+        }
+      }
+      if (field.length || cur.length) { cur.push(field); rows.push(cur); }
+      const headers = rows.shift() || [];
+      return rows.filter(r => r.length === headers.length).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => obj[h.trim()] = r[idx]);
+        return obj;
+      });
+    }
+
+    async function loadCSV(path) {
+      const res = await fetch(path);
+      if (!res.ok) throw new Error(`Failed to load ${path}`);
+      return parseCSV(await res.text());
+    }
+
+    function inr(v, d = 0) {
+      return '₹' + Number(v).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+        window.dispatchEvent(new Event('resize'));
+      });
+    });
+
+    Promise.all([
+      loadCSV('/outputs/monthly_metrics.csv'),
+      loadCSV('/outputs/margin_bridge.csv'),
+      loadCSV('/outputs/a6_weekly_late.csv'),
+      loadCSV('/outputs/rider_refund_rates.csv'),
+      loadCSV('/outputs/city_conversion.csv'),
+      loadCSV('/outputs/october_cac.csv'),
+      loadCSV('/outputs/answer_sheet.csv'),
+      loadCSV('/outputs/validation_results.csv')
+    ]).then(([monthly, bridge, late, riders, conv, cac, answers, checks]) => {
+      const passed = checks.filter(c => c.passed === 'True').length;
+      document.getElementById('kpi-checks').textContent = `${passed} / ${checks.length} Passed`;
+
+      // 1. Monthly Orders & CM/Order
+      const mLabels = monthly.map(r => MONTHS[Number(r.month)] || r.month);
+      Plotly.newPlot('chart-monthly', [
+        { x: mLabels, y: monthly.map(r => Number(r.orders)), type: 'bar', name: 'Delivered Orders', marker: { color: '#38bdf8' } },
+        { x: mLabels, y: monthly.map(r => Number(r.cm_per_order)), type: 'scatter', mode: 'lines+markers', name: 'CM / Order (₹)', yaxis: 'y2', line: { color: '#f87171', width: 3 } }
+      ], {
+        ...LAYOUT_BASE,
+        yaxis: { title: 'Orders', gridcolor: '#1f2937' },
+        yaxis2: { title: 'CM / Order (₹)', overlaying: 'y', side: 'right', gridcolor: 'rgba(0,0,0,0)' },
+        legend: { orientation: 'h', y: 1.12 }
+      }, { responsive: true });
+
+      // Monthly table
+      document.getElementById('tbl-monthly').innerHTML =
+        '<tr><th>Month</th><th>Orders</th><th>GMV</th><th>Net Revenue</th><th>Discounts</th><th>CM / Order</th><th>Late Share</th></tr>' +
+        monthly.map(r => `<tr>
+          <td>${MONTHS[Number(r.month)]}</td>
+          <td>${Number(r.orders).toLocaleString('en-IN')}</td>
+          <td>${inr(r.gmv)}</td>
+          <td>${inr(r.net_revenue)}</td>
+          <td>${inr(r.discount)}</td>
+          <td class="${Number(r.cm_per_order) < 0 ? 'neg' : 'pos'}">${inr(r.cm_per_order, 2)}</td>
+          <td>${(Number(r.late_share) * 100).toFixed(2)}%</td>
+        </tr>`).join('');
+
+      // 2. Margin Bridge Waterfall
+      const sepCM = Number(monthly.find(r => Number(r.month) === 9).cm_per_order);
+      const novCM = Number(monthly.find(r => Number(r.month) === 11).cm_per_order);
+      Plotly.newPlot('chart-bridge', [{
+        type: 'waterfall',
+        x: ['Sep CM', ...bridge.map(r => r.component), 'Nov CM'],
+        y: [sepCM, ...bridge.map(r => Number(r.impact_per_order)), novCM],
+        measure: ['absolute', ...bridge.map(() => 'relative'), 'total'],
+        increasing: { marker: { color: '#34d399' } },
+        decreasing: { marker: { color: '#f87171' } },
+        totals: { marker: { color: '#38bdf8' } }
+      }], { ...LAYOUT_BASE, margin: { t: 20, r: 20, b: 100, l: 56 }, xaxis: { tickangle: -28, gridcolor: '#1f2937' } }, { responsive: true });
+
+      // 3. Store B03 Weekly Late Share
+      Plotly.newPlot('chart-late', [
+        { x: late.map(r => r.week), y: late.map(r => Number(r.mean) * 100), type: 'scatter', mode: 'lines+markers', name: 'Late %', line: { color: '#fbbf24', width: 2.5 } },
+        { x: [late[0].week, late[late.length - 1].week], y: [25, 25], type: 'scatter', mode: 'lines', name: '25% Threshold', line: { color: '#f87171', dash: 'dash' } }
+      ], { ...LAYOUT_BASE, yaxis: { title: 'Late Share (%)', gridcolor: '#1f2937' }, legend: { orientation: 'h', y: 1.12 } }, { responsive: true });
+
+      // 4. Top Riders
+      const topRiders = riders.slice(0, 15);
+      Plotly.newPlot('chart-riders', [{
+        x: topRiders.map(r => r.rider_id),
+        y: topRiders.map(r => Number(r.rate) * 100),
+        type: 'bar',
+        marker: { color: topRiders.map(r => r.flagged === 'True' ? '#f87171' : '#64748b') }
+      }], { ...LAYOUT_BASE, yaxis: { title: 'Refund Rate (%)', gridcolor: '#1f2937' } }, { responsive: true });
+
+      // 5. App Conversion by City
+      Plotly.newPlot('chart-conversion', [
+        { x: conv.map(r => r.city), y: conv.map(r => Number(r.v49) * 100), type: 'bar', name: 'v4.9 (%)', marker: { color: '#64748b' } },
+        { x: conv.map(r => r.city), y: conv.map(r => Number(r.v50) * 100), type: 'bar', name: 'v5.0 (%)', marker: { color: '#34d399' } }
+      ], { ...LAYOUT_BASE, barmode: 'group', yaxis: { title: 'Conversion (%)', gridcolor: '#1f2937' }, legend: { orientation: 'h', y: 1.12 } }, { responsive: true });
+
+      // 6. October CAC
+      Plotly.newPlot('chart-cac', [{
+        x: cac.map(r => r.channel),
+        y: cac.map(r => Number(r.cac)),
+        type: 'bar',
+        marker: { color: cac.map(r => r.channel === 'influencer' ? '#f87171' : '#38bdf8') }
+      }], { ...LAYOUT_BASE, yaxis: { title: 'CAC (₹)', gridcolor: '#1f2937' } }, { responsive: true });
+
+      // 7. Answer Sheet
+      document.getElementById('tbl-answers').innerHTML =
+        '<tr><th>No.</th><th>Question</th><th>Verified Answer</th></tr>' +
+        answers.map(r => `<tr><td><span class="badge ok">${r.question}</span></td><td>${r.description}</td><td><strong>${r.answer}</strong></td></tr>`).join('');
+    }).catch(err => {
+      console.error(err);
+    });
+  </script>
+</body>
+</html>

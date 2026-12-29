@@ -3,3 +3,5 @@ data/processed/
 outputs/suspicious_refund_analysis.csv
 __pycache__/
 .pytest_cache/
+public/outputs/
+public/reports/
