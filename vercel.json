@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "echo 'Using precomputed outputs and stdlib Python API'",
-  "buildCommand": "mkdir -p public/outputs public/reports && cp -r outputs/* public/outputs/ && cp -r reports/* public/reports/",
+  "buildCommand": "python3 build_public.py",
   "outputDirectory": "public"
 }

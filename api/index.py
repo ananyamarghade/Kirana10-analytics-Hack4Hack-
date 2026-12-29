@@ -23,6 +23,13 @@ class handler(BaseHTTPRequestHandler):
             "monthly_metrics": _read_csv("outputs/monthly_metrics.csv"),
             "margin_bridge": _read_csv("outputs/margin_bridge.csv"),
             "validation": _read_csv("outputs/validation_results.csv"),
+            "a5_cohort": _read_csv("outputs/a5_cohort.csv"),
+            "a6_weekly_late": _read_csv("outputs/a6_weekly_late.csv"),
+            "city_conversion": _read_csv("outputs/city_conversion.csv"),
+            "october_cac": _read_csv("outputs/october_cac.csv"),
+            "rider_refund_rates": _read_csv("outputs/rider_refund_rates.csv"),
+            "store_monthly": _read_csv("outputs/store_monthly.csv"),
+            "data_quality": _read_csv("outputs/data_quality_reconciliation.csv"),
         }
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(200)
