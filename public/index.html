@@ -8,15 +8,37 @@
   <style>
     :root {
       --bg: #0b1120;
+      --header-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       --surface: #111827;
       --surface-2: #1f2937;
+      --th-bg: #0f172a;
       --border: #283548;
       --text: #f3f4f6;
+      --insight-text: #d1d5db;
       --muted: #9ca3af;
       --accent: #38bdf8;
+      --accent-text: #082f49;
       --danger: #f87171;
       --success: #34d399;
       --warn: #fbbf24;
+      --grid: #1f2937;
+    }
+    html.light {
+      --bg: #f8fafc;
+      --header-bg: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --th-bg: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --insight-text: #334155;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-text: #ffffff;
+      --danger: #dc2626;
+      --success: #059669;
+      --warn: #d97706;
+      --grid: #e2e8f0;
     }
     * { box-sizing: border-box; }
     body {
@@ -25,11 +47,12 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      transition: background 0.2s, color 0.2s;
     }
     header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      background: var(--header-bg);
       border-bottom: 1px solid var(--border);
-      padding: 18px 28px;
+      padding: 16px 28px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -38,7 +61,7 @@
     }
     .brand h1 { margin: 0; font-size: 1.35rem; letter-spacing: -0.02em; }
     .brand p { margin: 4px 0 0; color: var(--muted); font-size: 0.88rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -51,18 +74,19 @@
       text-decoration: none;
       font-size: 0.84rem;
       font-weight: 500;
+      cursor: pointer;
     }
-    .btn:hover { border-color: var(--accent); background: #263244; }
-    .btn.primary { background: #0284c7; border-color: #0284c7; }
+    .btn:hover { border-color: var(--accent); }
+    .btn.primary { background: #0284c7; border-color: #0284c7; color: #ffffff; }
     .btn.primary:hover { background: #0369a1; }
 
-    main { max-width: 1320px; margin: 0 auto; padding: 20px 20px 48px; }
+    main { max-width: 1340px; margin: 0 auto; padding: 20px 20px 48px; }
 
     #error-banner {
       display: none;
       background: rgba(248,113,113,0.12);
       border: 1px solid var(--danger);
-      color: #fecaca;
+      color: var(--danger);
       padding: 12px 16px;
       border-radius: 10px;
       margin-bottom: 18px;
@@ -81,8 +105,8 @@
       margin-bottom: 18px;
       font-size: 0.86rem;
     }
-    .filter-bar label { color: var(--muted); margin-right: 6px; }
-    .filter-bar select {
+    .filter-bar label { color: var(--muted); margin-right: 6px; font-weight: 500; }
+    .filter-bar select, .filter-bar input {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
@@ -103,7 +127,7 @@
       border-radius: 12px;
       padding: 15px 18px;
     }
-    .kpi .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
     .kpi .value { font-size: 1.48rem; font-weight: 700; margin-top: 6px; }
     .kpi .sub { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
     .neg { color: var(--danger); }
@@ -135,7 +159,7 @@
       margin-bottom: 4px;
     }
     .insight h3 { margin: 0 0 6px; font-size: 0.96rem; }
-    .insight p { margin: 0; font-size: 0.84rem; color: #d1d5db; }
+    .insight p { margin: 0; font-size: 0.84rem; color: var(--insight-text); }
 
     .tabs {
       display: flex;
@@ -157,7 +181,7 @@
     }
     .tab.active {
       background: var(--accent);
-      color: #082f49;
+      color: var(--accent-text);
       border-color: var(--accent);
       font-weight: 600;
     }
@@ -178,9 +202,32 @@
       padding: 18px;
       margin-bottom: 16px;
     }
-    .card h2 { margin: 0 0 6px; font-size: 1.05rem; }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .card h2 { margin: 0; font-size: 1.05rem; }
     .card p.desc { margin: 0 0 14px; color: var(--muted); font-size: 0.85rem; }
     .chart { width: 100%; height: 350px; }
+
+    .inline-ctrl {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+    .inline-ctrl select, .inline-ctrl input {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.82rem;
+    }
 
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
     th, td {
@@ -188,8 +235,8 @@
       padding: 9px 12px;
       border-bottom: 1px solid var(--border);
     }
-    th { color: var(--muted); font-weight: 600; background: #0f172a; }
-    tr:hover td { background: rgba(255,255,255,0.02); }
+    th { color: var(--muted); font-weight: 600; background: var(--th-bg); }
+    tr:hover td { background: rgba(125,125,125,0.06); }
     .badge {
       display: inline-block;
       padding: 2px 8px;
@@ -212,6 +259,7 @@
       <p>Hack4Hack Round 1 • April–November 2026 (IST) • DuckDB-Verified Pipeline</p>
     </div>
     <div class="actions">
+      <button class="btn" id="theme-toggle" type="button">☀️ White Theme</button>
       <a class="btn primary" href="/reports/board_report.pdf" target="_blank">Board Report (PDF)</a>
       <a class="btn" href="/reports/answer_sheet.pdf" target="_blank">Answer Sheet (PDF)</a>
       <a class="btn" href="/api" target="_blank">JSON API</a>
@@ -234,6 +282,7 @@
         <label for="sel-store">Store:</label>
         <select id="sel-store"><option value="ALL">All Stores</option></select>
       </div>
+      <button class="btn" id="btn-reset" type="button">Reset Filters</button>
       <div style="margin-left:auto;color:var(--muted)" id="filter-status">Loading datasets…</div>
     </div>
 
@@ -291,10 +340,15 @@
           <div id="chart-monthly" class="chart"></div>
         </div>
         <div class="card">
-          <h2>September → November Margin Bridge (per order)</h2>
-          <p class="desc" id="desc-bridge"></p>
-          <div id="chart-bridge" class="chart"></div>
+          <h2>GMV vs Net Revenue &amp; Discount Bleed</h2>
+          <p class="desc" id="desc-rev-leak"></p>
+          <div id="chart-rev-leak" class="chart"></div>
         </div>
+      </div>
+      <div class="card">
+        <h2>September → November Margin Bridge (per order)</h2>
+        <p class="desc" id="desc-bridge"></p>
+        <div id="chart-bridge" class="chart"></div>
       </div>
       <div class="card">
         <h2>Monthly Metrics Breakdown</h2>
@@ -305,9 +359,31 @@
     <section id="operations" class="panel">
       <div class="grid-2">
         <div class="card">
+          <div class="card-head">
+            <h2>Store Performance Leaderboard</h2>
+            <div class="inline-ctrl">
+              <label for="sel-store-metric">Metric:</label>
+              <select id="sel-store-metric">
+                <option value="late_share">Late Delivery Share (%)</option>
+                <option value="cm_per_order">CM / Order (₹)</option>
+                <option value="orders">Delivered Orders</option>
+              </select>
+            </div>
+          </div>
+          <p class="desc" id="desc-store-board"></p>
+          <div id="chart-store-board" class="chart"></div>
+        </div>
+        <div class="card">
           <h2>Store B03 Weekly Late-Delivery Share</h2>
           <p class="desc" id="desc-late"></p>
           <div id="chart-late" class="chart"></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Rider Fraud Cluster: Orders vs Refund Rate</h2>
+          <p class="desc" id="desc-rider-scatter"></p>
+          <div id="chart-rider-scatter" class="chart"></div>
         </div>
         <div class="card">
           <h2>30-Day Repeat Rate by First-Order Lateness</h2>
@@ -316,9 +392,14 @@
         </div>
       </div>
       <div class="card">
-        <h2>Top Riders by Refund Rate (Flagged Ring Highlighted)</h2>
+        <div class="card-head">
+          <h2>Rider Refund Investigation Table</h2>
+          <div class="inline-ctrl">
+            <input type="text" id="search-rider" placeholder="Filter rider ID (e.g. RD1598)…" />
+          </div>
+        </div>
         <p class="desc" id="desc-riders"></p>
-        <div id="chart-riders" class="chart"></div>
+        <div style="overflow-x:auto"><table id="tbl-riders"></table></div>
       </div>
     </section>
 
@@ -330,9 +411,21 @@
           <div id="chart-conversion" class="chart"></div>
         </div>
         <div class="card">
+          <h2>Within-City Conversion Lift (v5.0 − v4.9, pp)</h2>
+          <p class="desc">Positive lift in every city proves v5.0 is genuinely stronger despite pooled mix distortion.</p>
+          <div id="chart-conv-lift" class="chart"></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
           <h2>October Customer Acquisition Cost (CAC)</h2>
           <p class="desc" id="desc-cac"></p>
           <div id="chart-cac" class="chart"></div>
+        </div>
+        <div class="card">
+          <h2>October Marketing Spend vs Signups</h2>
+          <p class="desc">Influencer absorbed the largest spend with the fewest signups.</p>
+          <div id="chart-cac-scatter" class="chart"></div>
         </div>
       </div>
     </section>
@@ -340,15 +433,25 @@
     <section id="validation" class="panel">
       <div class="grid-2">
         <div class="card">
-          <h2>Data Quality Reconciliation Funnel</h2>
-          <p class="desc">Step-by-step order &amp; GMV reconciliation from raw export to clean delivered orders.</p>
-          <div style="overflow-x:auto"><table id="tbl-quality"></table></div>
+          <h2>Data Quality Cleaning Funnel (Nov Orders)</h2>
+          <p class="desc">Step-by-step reconciliation from raw export to clean delivered orders.</p>
+          <div id="chart-quality" class="chart"></div>
         </div>
         <div class="card">
-          <h2>DuckDB SQL vs. Pandas Validation Checks</h2>
-          <p class="desc">All core metrics and structural invariants independently verified.</p>
-          <div style="overflow-x:auto"><table id="tbl-checks"></table></div>
+          <h2>Data Quality Reconciliation Table (Nov)</h2>
+          <p class="desc">Exact order counts and GMV retained at each cleaning rule.</p>
+          <div style="overflow-x:auto"><table id="tbl-quality"></table></div>
         </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>DuckDB SQL vs. Pandas Validation Checks</h2>
+          <div class="inline-ctrl">
+            <input type="text" id="search-check" placeholder="Filter checks…" />
+          </div>
+        </div>
+        <p class="desc">All core metrics and structural invariants independently verified.</p>
+        <div style="overflow-x:auto"><table id="tbl-checks"></table></div>
       </div>
     </section>
 
@@ -363,21 +466,38 @@
 
   <script>
     const MONTHS = {4:'Apr',5:'May',6:'Jun',7:'Jul',8:'Aug',9:'Sep',10:'Oct',11:'Nov'};
-    const LAYOUT_BASE = {
-      paper_bgcolor: 'rgba(0,0,0,0)',
-      plot_bgcolor: 'rgba(0,0,0,0)',
-      font: { color: '#e5e7eb', size: 12 },
-      margin: { t: 24, r: 24, b: 44, l: 58 },
-      xaxis: { gridcolor: '#1f2937' },
-      yaxis: { gridcolor: '#1f2937' }
-    };
-
     const inr = (v, d = 0) => {
       const n = Number(v);
-      const sign = n < 0 ? '-' : '';
-      return sign + '₹' + Math.abs(n).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
+      return (n < 0 ? '-' : '') + '₹' + Math.abs(n).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
     };
     const pct = (v, d = 2) => (Number(v) * 100).toFixed(d) + '%';
+
+    let DATA = null;
+    let renderAllCharts = () => {};
+
+    function getPlotlyBase() {
+      const light = document.documentElement.classList.contains('light');
+      const grid = light ? '#e2e8f0' : '#1f2937';
+      const font = light ? '#0f172a' : '#e5e7eb';
+      return {
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { color: font, size: 12 },
+        margin: { t: 24, r: 24, b: 44, l: 58 },
+        xaxis: { gridcolor: grid },
+        yaxis: { gridcolor: grid }
+      };
+    }
+
+    const themeBtn = document.getElementById('theme-toggle');
+    function applyTheme(isLight) {
+      document.documentElement.classList.toggle('light', isLight);
+      themeBtn.textContent = isLight ? '🌙 Dark Theme' : '☀️ White Theme';
+      localStorage.setItem('kirana10_theme', isLight ? 'light' : 'dark');
+      if (DATA) renderAllCharts();
+    }
+    themeBtn.addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('light')));
+    if (localStorage.getItem('kirana10_theme') === 'light') applyTheme(true);
 
     document.querySelectorAll('.tab').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -395,9 +515,7 @@
           const res = await fetch(url);
           if (res.ok) {
             const json = await res.json();
-            if (json && Array.isArray(json.monthly_metrics) && json.monthly_metrics.length) {
-              return json;
-            }
+            if (json && Array.isArray(json.monthly_metrics) && json.monthly_metrics.length) return json;
           }
         } catch (_) {}
       }
@@ -427,13 +545,32 @@
       }));
     }
 
+    function aggregateByStore(rows) {
+      const byS = {};
+      for (const r of rows) {
+        const s = r.store_id;
+        if (!byS[s]) byS[s] = { store_id: s, orders: 0, cm: 0, late_sum: 0 };
+        const o = Number(r.orders);
+        byS[s].orders += o;
+        byS[s].cm += Number(r.cm);
+        byS[s].late_sum += Number(r.late_share) * o;
+      }
+      return Object.values(byS).map(x => ({
+        ...x,
+        cm_per_order: x.orders ? x.cm / x.orders : 0,
+        late_share: x.orders ? x.late_sum / x.orders : 0
+      }));
+    }
+
     fetchData().then(data => {
+      DATA = data;
       const monthsAvail = [...new Set(data.monthly_metrics.map(r => Number(r.month)))].sort((a, b) => a - b);
       const storesAvail = [...new Set(data.store_monthly.map(r => r.store_id))].sort();
 
       const selStart = document.getElementById('sel-start');
       const selEnd = document.getElementById('sel-end');
       const selStore = document.getElementById('sel-store');
+      const selStoreMetric = document.getElementById('sel-store-metric');
 
       monthsAvail.forEach(m => {
         selStart.add(new Option(MONTHS[m] + ' 2026', m));
@@ -443,20 +580,22 @@
       selEnd.value = monthsAvail[monthsAvail.length - 1];
       storesAvail.forEach(s => selStore.add(new Option(s, s)));
 
-      function renderFiltered() {
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        selStart.value = monthsAvail[0];
+        selEnd.value = monthsAvail[monthsAvail.length - 1];
+        selStore.value = 'ALL';
+        renderAllCharts();
+      });
+
+      function renderDynamic() {
+        const BASE = getPlotlyBase();
         let mStart = Number(selStart.value);
         let mEnd = Number(selEnd.value);
         if (mStart > mEnd) { [mStart, mEnd] = [mEnd, mStart]; selStart.value = mStart; selEnd.value = mEnd; }
         const store = selStore.value;
 
-        const sourceRows = store === 'ALL'
-          ? data.monthly_metrics
-          : data.store_monthly.filter(r => r.store_id === store);
-
-        const filtered = aggregateByMonth(sourceRows.filter(r => {
-          const m = Number(r.month);
-          return m >= mStart && m <= mEnd;
-        }));
+        const sourceRows = store === 'ALL' ? data.monthly_metrics : data.store_monthly.filter(r => r.store_id === store);
+        const filtered = aggregateByMonth(sourceRows.filter(r => Number(r.month) >= mStart && Number(r.month) <= mEnd));
 
         const totOrders = filtered.reduce((s, r) => s + r.orders, 0);
         const totGmv = filtered.reduce((s, r) => s + r.gmv, 0);
@@ -491,11 +630,21 @@
           { x: labels, y: filtered.map(r => r.orders), type: 'bar', name: 'Delivered Orders', marker: { color: '#38bdf8' } },
           { x: labels, y: filtered.map(r => r.cm_per_order), type: 'scatter', mode: 'lines+markers', name: 'CM / Order (₹)', yaxis: 'y2', line: { color: '#f87171', width: 3 } }
         ], {
-          ...LAYOUT_BASE,
-          yaxis: { title: 'Delivered Orders', gridcolor: '#1f2937' },
+          ...BASE,
+          yaxis: { title: 'Delivered Orders', gridcolor: BASE.yaxis.gridcolor },
           yaxis2: { title: 'CM / Order (₹)', overlaying: 'y', side: 'right', gridcolor: 'rgba(0,0,0,0)' },
           legend: { orientation: 'h', y: 1.12 }
         }, { responsive: true });
+
+        const totDisc = filtered.reduce((s, r) => s + r.discount, 0);
+        const totRef = filtered.reduce((s, r) => s + r.refunds, 0);
+        document.getElementById('desc-rev-leak').textContent =
+          `Discounts (${inr(totDisc)}) + Refunds (${inr(totRef)}) in selected window.`;
+        Plotly.newPlot('chart-rev-leak', [
+          { x: labels, y: filtered.map(r => r.gmv / 1e5), type: 'bar', name: 'GMV (₹L)', marker: { color: '#64748b' } },
+          { x: labels, y: filtered.map(r => r.net_revenue / 1e5), type: 'bar', name: 'Net Revenue (₹L)', marker: { color: '#38bdf8' } },
+          { x: labels, y: filtered.map(r => r.discount / 1e5), type: 'bar', name: 'Discounts (₹L)', marker: { color: '#f87171' } }
+        ], { ...BASE, barmode: 'group', yaxis: { title: '₹ Lakhs', gridcolor: BASE.yaxis.gridcolor }, legend: { orientation: 'h', y: 1.12 } }, { responsive: true });
 
         document.getElementById('tbl-monthly').innerHTML =
           '<tr><th>Month</th><th>Orders</th><th>GMV</th><th>Net Revenue</th><th>Discounts</th><th>Refunds</th><th>CM</th><th>CM / Order</th><th>Late %</th></tr>' +
@@ -510,20 +659,136 @@
             <td class="${r.cm_per_order < 0 ? 'neg' : 'pos'}">${inr(r.cm_per_order, 2)}</td>
             <td>${pct(r.late_share)}</td>
           </tr>`).join('');
+
+        // Store Leaderboard
+        const storeAgg = aggregateByStore(data.store_monthly.filter(r => Number(r.month) >= mStart && Number(r.month) <= mEnd));
+        const metricKey = selStoreMetric.value;
+        storeAgg.sort((a, b) => metricKey === 'cm_per_order' ? a[metricKey] - b[metricKey] : b[metricKey] - a[metricKey]);
+        const yVals = storeAgg.map(s => metricKey === 'late_share' ? s.late_share * 100 : s[metricKey]);
+        document.getElementById('desc-store-board').textContent =
+          `All ${storeAgg.length} stores for ${MONTHS[mStart]}–${MONTHS[mEnd]} 2026 (click bar or dropdown to filter).`;
+        Plotly.newPlot('chart-store-board', [{
+          x: storeAgg.map(s => s.store_id),
+          y: yVals,
+          type: 'bar',
+          marker: { color: storeAgg.map(s => s.store_id === 'B03' ? '#f87171' : (s.store_id === store ? '#fbbf24' : '#38bdf8')) }
+        }], {
+          ...BASE,
+          yaxis: { title: metricKey === 'late_share' ? 'Late Share (%)' : metricKey === 'cm_per_order' ? 'CM / Order (₹)' : 'Orders', gridcolor: BASE.yaxis.gridcolor }
+        }, { responsive: true });
+
+        // Static / Period-independent charts re-themed cleanly
+        const sep = data.monthly_metrics.find(r => Number(r.month) === 9);
+        const nov = data.monthly_metrics.find(r => Number(r.month) === 11);
+        document.getElementById('desc-bridge').textContent =
+          `Sep CM (${inr(sep.cm_per_order, 2)}) → Nov CM (${inr(nov.cm_per_order, 2)}): net change ${inr(Number(nov.cm_per_order) - Number(sep.cm_per_order), 2)}/order.`;
+        Plotly.newPlot('chart-bridge', [{
+          type: 'waterfall',
+          x: ['Sep CM', ...data.margin_bridge.map(r => r.component), 'Nov CM'],
+          y: [Number(sep.cm_per_order), ...data.margin_bridge.map(r => Number(r.impact_per_order)), Number(nov.cm_per_order)],
+          measure: ['absolute', ...data.margin_bridge.map(() => 'relative'), 'total'],
+          increasing: { marker: { color: '#34d399' } },
+          decreasing: { marker: { color: '#f87171' } },
+          totals: { marker: { color: '#38bdf8' } }
+        }], { ...BASE, margin: { t: 20, r: 20, b: 95, l: 58 }, xaxis: { tickangle: -24, gridcolor: BASE.xaxis.gridcolor } }, { responsive: true });
+
+        const b03Nov = data.store_monthly.find(r => r.store_id === 'B03' && Number(r.month) === 11);
+        const firstOver25 = data.a6_weekly_late.find(r => Number(r.mean) > 0.25);
+        document.getElementById('desc-late').textContent =
+          `First crossed 25% in week beginning ${firstOver25.week}; reached ${pct(b03Nov.late_share)} in November.`;
+        Plotly.newPlot('chart-late', [
+          { x: data.a6_weekly_late.map(r => r.week), y: data.a6_weekly_late.map(r => Number(r.mean) * 100), type: 'scatter', mode: 'lines+markers', name: 'Late %', line: { color: '#fbbf24', width: 2.5 } },
+          { x: [data.a6_weekly_late[0].week, data.a6_weekly_late[data.a6_weekly_late.length - 1].week], y: [25, 25], type: 'scatter', mode: 'lines', name: '25% Threshold', line: { color: '#f87171', dash: 'dash' } }
+        ], { ...BASE, yaxis: { title: 'Late Share (%)', gridcolor: BASE.yaxis.gridcolor }, legend: { orientation: 'h', y: 1.12 } }, { responsive: true });
+
+        const normalRiders = data.rider_refund_rates.filter(r => r.flagged !== 'True');
+        const flaggedRiders = data.rider_refund_rates.filter(r => r.flagged === 'True');
+        document.getElementById('desc-rider-scatter').textContent =
+          `4 flagged riders (${flaggedRiders.map(r => r.rider_id).join(', ')}) form a distinct outlier cluster at 27–29% refund rate.`;
+        Plotly.newPlot('chart-rider-scatter', [
+          {
+            x: normalRiders.map(r => Number(r.orders)), y: normalRiders.map(r => Number(r.rate) * 100),
+            text: normalRiders.map(r => `${r.rider_id}: ${inr(r.refunded)}`),
+            mode: 'markers', type: 'scatter', name: 'Normal Riders',
+            marker: { color: '#64748b', size: 7, opacity: 0.7 }
+          },
+          {
+            x: flaggedRiders.map(r => Number(r.orders)), y: flaggedRiders.map(r => Number(r.rate) * 100),
+            text: flaggedRiders.map(r => `${r.rider_id}: ${inr(r.refunded)}`),
+            mode: 'markers+text', textposition: 'top center', type: 'scatter', name: 'Flagged Ring',
+            marker: { color: '#f87171', size: 13 }
+          }
+        ], { ...BASE, xaxis: { title: 'Total Orders', gridcolor: BASE.xaxis.gridcolor }, yaxis: { title: 'Refund Rate (%)', gridcolor: BASE.yaxis.gridcolor }, legend: { orientation: 'h', y: 1.12 } }, { responsive: true });
+
+        const lateOnTime = data.a5_cohort.find(r => r.late === 'False');
+        const lateYes = data.a5_cohort.find(r => r.late === 'True');
+        document.getElementById('desc-cohort').textContent =
+          `On-time (n=${Number(lateOnTime.size).toLocaleString('en-IN')}): ${pct(lateOnTime.mean)} vs Late (n=${Number(lateYes.size).toLocaleString('en-IN')}): ${pct(lateYes.mean)}.`;
+        Plotly.newPlot('chart-cohort', [{
+          x: ['On-Time First Order', 'Late First Order'],
+          y: [Number(lateOnTime.mean) * 100, Number(lateYes.mean) * 100],
+          type: 'bar',
+          marker: { color: ['#34d399', '#f87171'] }
+        }], { ...BASE, yaxis: { title: '30-Day Repeat (%)', range: [0, 100], gridcolor: BASE.yaxis.gridcolor } }, { responsive: true });
+
+        const v50Wins = data.city_conversion.filter(c => Number(c.difference) > 0).length;
+        document.getElementById('desc-conv').textContent =
+          `v5.0 outperforms v4.9 in all ${v50Wins} cities (+0.67 to +0.77 pp per city).`;
+        Plotly.newPlot('chart-conversion', [
+          { x: data.city_conversion.map(r => r.city), y: data.city_conversion.map(r => Number(r.v49) * 100), type: 'bar', name: 'v4.9 (%)', marker: { color: '#64748b' } },
+          { x: data.city_conversion.map(r => r.city), y: data.city_conversion.map(r => Number(r.v50) * 100), type: 'bar', name: 'v5.0 (%)', marker: { color: '#34d399' } }
+        ], { ...BASE, barmode: 'group', yaxis: { title: 'Conversion (%)', gridcolor: BASE.yaxis.gridcolor }, legend: { orientation: 'h', y: 1.12 } }, { responsive: true });
+
+        Plotly.newPlot('chart-conv-lift', [{
+          x: data.city_conversion.map(r => r.city),
+          y: data.city_conversion.map(r => Number(r.difference) * 100),
+          type: 'bar',
+          marker: { color: '#38bdf8' }
+        }], { ...BASE, yaxis: { title: 'Lift (percentage points)', gridcolor: BASE.yaxis.gridcolor } }, { responsive: true });
+
+        const sortedCac = [...data.october_cac].sort((a, b) => Number(a.cac) - Number(b.cac));
+        const bestCac = sortedCac[0], worstCac = sortedCac[sortedCac.length - 1];
+        document.getElementById('desc-cac').textContent =
+          `Cheapest: ${bestCac.channel} (${inr(bestCac.cac, 2)}); Most expensive: ${worstCac.channel} (${inr(worstCac.cac, 2)}).`;
+        Plotly.newPlot('chart-cac', [{
+          x: data.october_cac.map(r => r.channel),
+          y: data.october_cac.map(r => Number(r.cac)),
+          type: 'bar',
+          marker: { color: data.october_cac.map(r => r.channel === 'influencer' ? '#f87171' : '#38bdf8') }
+        }], { ...BASE, yaxis: { title: 'CAC (₹)', gridcolor: BASE.yaxis.gridcolor } }, { responsive: true });
+
+        Plotly.newPlot('chart-cac-scatter', [
+          { x: data.october_cac.map(r => r.channel), y: data.october_cac.map(r => Number(r.spend) / 1e5), type: 'bar', name: 'Spend (₹L)', marker: { color: '#fbbf24' } },
+          { x: data.october_cac.map(r => r.channel), y: data.october_cac.map(r => Number(r.signups)), type: 'scatter', mode: 'lines+markers', name: 'Signups', yaxis: 'y2', line: { color: '#34d399', width: 3 } }
+        ], {
+          ...BASE,
+          yaxis: { title: 'Spend (₹ Lakhs)', gridcolor: BASE.yaxis.gridcolor },
+          yaxis2: { title: 'New Signups', overlaying: 'y', side: 'right', gridcolor: 'rgba(0,0,0,0)' },
+          legend: { orientation: 'h', y: 1.12 }
+        }, { responsive: true });
+
+        const novQuality = data.data_quality.filter(r => Number(r.month) === 11);
+        Plotly.newPlot('chart-quality', [{
+          type: 'funnel',
+          y: novQuality.map(r => r.step),
+          x: novQuality.map(r => Number(r.orders)),
+          marker: { color: ['#64748b', '#38bdf8', '#0284c7', '#fbbf24', '#34d399'] }
+        }], { ...BASE, margin: { t: 20, r: 20, b: 20, l: 210 } }, { responsive: true });
       }
 
-      selStart.addEventListener('change', renderFiltered);
-      selEnd.addEventListener('change', renderFiltered);
-      selStore.addEventListener('change', renderFiltered);
-      renderFiltered();
+      renderAllCharts = renderDynamic;
+      selStart.addEventListener('change', renderDynamic);
+      selEnd.addEventListener('change', renderDynamic);
+      selStore.addEventListener('change', renderDynamic);
+      selStoreMetric.addEventListener('change', renderDynamic);
+      renderDynamic();
 
-      // Validation KPI
+      // Validation KPI & Insights
       const passed = data.validation.filter(c => c.passed === 'True').length;
       const kpiChecks = document.getElementById('kpi-checks');
       kpiChecks.textContent = `${passed} / ${data.validation.length} Passed`;
       kpiChecks.className = 'value ' + (passed === data.validation.length ? 'pos' : 'neg');
 
-      // Insights & 90-Day Plan (computed from datasets)
       const sep = data.monthly_metrics.find(r => Number(r.month) === 9);
       const nov = data.monthly_metrics.find(r => Number(r.month) === 11);
       const festRow = data.margin_bridge.find(r => r.component.includes('FEST50'));
@@ -582,81 +847,44 @@
         <tr><td><span class="badge ok">P1</span></td><td>Growth &amp; App</td><td>Reallocate ${worstCac.channel} budget to ${bestCac.channel}/meta_ads; complete v5.0 rollout</td><td>${inr(worstCac.cac, 2)} vs ${inr(bestCac.cac, 2)} CAC; v5.0 wins in ${v50Wins}/${data.city_conversion.length} cities</td></tr>
       `;
 
-      // Margin Bridge Waterfall
-      document.getElementById('desc-bridge').textContent =
-        `Sep CM (${inr(sep.cm_per_order, 2)}) → Nov CM (${inr(nov.cm_per_order, 2)}): net change ${inr(Number(nov.cm_per_order) - Number(sep.cm_per_order), 2)}/order.`;
-      Plotly.newPlot('chart-bridge', [{
-        type: 'waterfall',
-        x: ['Sep CM', ...data.margin_bridge.map(r => r.component), 'Nov CM'],
-        y: [Number(sep.cm_per_order), ...data.margin_bridge.map(r => Number(r.impact_per_order)), Number(nov.cm_per_order)],
-        measure: ['absolute', ...data.margin_bridge.map(() => 'relative'), 'total'],
-        increasing: { marker: { color: '#34d399' } },
-        decreasing: { marker: { color: '#f87171' } },
-        totals: { marker: { color: '#38bdf8' } }
-      }], { ...LAYOUT_BASE, margin: { t: 20, r: 20, b: 105, l: 58 }, xaxis: { tickangle: -28, gridcolor: '#1f2937' } }, { responsive: true });
+      // Interactive Rider Table
+      function renderRiderTable(q = '') {
+        const rows = data.rider_refund_rates.filter(r => r.rider_id.toLowerCase().includes(q.toLowerCase())).slice(0, 25);
+        document.getElementById('desc-riders').textContent = `Showing ${rows.length} of ${data.rider_refund_rates.length} riders.`;
+        document.getElementById('tbl-riders').innerHTML =
+          '<tr><th>Rider ID</th><th>Orders</th><th>Refunded Orders</th><th>Total Refunded</th><th>Refund Rate</th><th>Status</th></tr>' +
+          rows.map(r => `<tr>
+            <td><strong>${r.rider_id}</strong></td>
+            <td>${Number(r.orders).toLocaleString('en-IN')}</td>
+            <td>${Number(r.refunded_orders).toLocaleString('en-IN')}</td>
+            <td>${inr(r.refunded, 2)}</td>
+            <td>${pct(r.rate)}</td>
+            <td><span class="badge ${r.flagged === 'True' ? 'flag' : 'ok'}">${r.flagged === 'True' ? 'FLAGGED' : 'Normal'}</span></td>
+          </tr>`).join('');
+      }
+      document.getElementById('search-rider').addEventListener('input', e => renderRiderTable(e.target.value));
+      renderRiderTable();
 
-      // Store B03 Late Share
-      document.getElementById('desc-late').textContent =
-        `First crossed 25% in week beginning ${firstOver25.week}; reached ${pct(b03Nov.late_share)} in November.`;
-      Plotly.newPlot('chart-late', [
-        { x: data.a6_weekly_late.map(r => r.week), y: data.a6_weekly_late.map(r => Number(r.mean) * 100), type: 'scatter', mode: 'lines+markers', name: 'Late %', line: { color: '#fbbf24', width: 2.5 } },
-        { x: [data.a6_weekly_late[0].week, data.a6_weekly_late[data.a6_weekly_late.length - 1].week], y: [25, 25], type: 'scatter', mode: 'lines', name: '25% Threshold', line: { color: '#f87171', dash: 'dash' } }
-      ], { ...LAYOUT_BASE, yaxis: { title: 'Late Share (%)', gridcolor: '#1f2937' }, legend: { orientation: 'h', y: 1.12 } }, { responsive: true });
-
-      // Cohort Repeat
-      document.getElementById('desc-cohort').textContent =
-        `On-time (n=${Number(lateOnTime.size).toLocaleString('en-IN')}): ${pct(lateOnTime.mean)} vs Late (n=${Number(lateYes.size).toLocaleString('en-IN')}): ${pct(lateYes.mean)}.`;
-      Plotly.newPlot('chart-cohort', [{
-        x: ['On-Time First Order', 'Late First Order'],
-        y: [Number(lateOnTime.mean) * 100, Number(lateYes.mean) * 100],
-        type: 'bar',
-        marker: { color: ['#34d399', '#f87171'] }
-      }], { ...LAYOUT_BASE, yaxis: { title: '30-Day Repeat (%)', range: [0, 100], gridcolor: '#1f2937' } }, { responsive: true });
-
-      // Top Riders
-      const topRiders = data.rider_refund_rates.slice(0, 15);
-      document.getElementById('desc-riders').textContent =
-        `Showing top 15 of ${data.rider_refund_rates.length} riders. Flagged riders average ~${pct(flaggedRiders.reduce((s, r) => s + Number(r.rate), 0) / flaggedRiders.length)} refund rate.`;
-      Plotly.newPlot('chart-riders', [{
-        x: topRiders.map(r => r.rider_id),
-        y: topRiders.map(r => Number(r.rate) * 100),
-        type: 'bar',
-        marker: { color: topRiders.map(r => r.flagged === 'True' ? '#f87171' : '#64748b') }
-      }], { ...LAYOUT_BASE, yaxis: { title: 'Refund Rate (%)', gridcolor: '#1f2937' } }, { responsive: true });
-
-      // City Conversion
-      document.getElementById('desc-conv').textContent =
-        `v5.0 outperforms v4.9 in all ${v50Wins} cities (+0.67 to +0.77 pp per city).`;
-      Plotly.newPlot('chart-conversion', [
-        { x: data.city_conversion.map(r => r.city), y: data.city_conversion.map(r => Number(r.v49) * 100), type: 'bar', name: 'v4.9 (%)', marker: { color: '#64748b' } },
-        { x: data.city_conversion.map(r => r.city), y: data.city_conversion.map(r => Number(r.v50) * 100), type: 'bar', name: 'v5.0 (%)', marker: { color: '#34d399' } }
-      ], { ...LAYOUT_BASE, barmode: 'group', yaxis: { title: 'Conversion (%)', gridcolor: '#1f2937' }, legend: { orientation: 'h', y: 1.12 } }, { responsive: true });
-
-      // October CAC
-      document.getElementById('desc-cac').textContent =
-        `Cheapest: ${bestCac.channel} (${inr(bestCac.cac, 2)}); Most expensive: ${worstCac.channel} (${inr(worstCac.cac, 2)}).`;
-      Plotly.newPlot('chart-cac', [{
-        x: data.october_cac.map(r => r.channel),
-        y: data.october_cac.map(r => Number(r.cac)),
-        type: 'bar',
-        marker: { color: data.october_cac.map(r => r.channel === 'influencer' ? '#f87171' : '#38bdf8') }
-      }], { ...LAYOUT_BASE, yaxis: { title: 'CAC (₹)', gridcolor: '#1f2937' } }, { responsive: true });
-
-      // Data Quality Funnel
+      // Data Quality Table
       const novQuality = data.data_quality.filter(r => Number(r.month) === 11);
       document.getElementById('tbl-quality').innerHTML =
-        '<tr><th>Cleaning Step (Nov Example)</th><th>Orders</th><th>GMV</th></tr>' +
+        '<tr><th>Cleaning Step (Nov)</th><th>Orders</th><th>GMV</th></tr>' +
         novQuality.map(r => `<tr><td>${r.step}</td><td>${Number(r.orders).toLocaleString('en-IN')}</td><td>${inr(r.gmv)}</td></tr>`).join('');
 
-      // Validation Checks
-      document.getElementById('tbl-checks').innerHTML =
-        '<tr><th>Check</th><th>Pandas</th><th>DuckDB</th><th>Status</th></tr>' +
-        data.validation.map(r => `<tr>
-          <td>${r.check}</td>
-          <td>${r.pandas || '—'}</td>
-          <td>${r.duckdb || '—'}</td>
-          <td><span class="badge ${r.passed === 'True' ? 'ok' : 'flag'}">${r.passed === 'True' ? 'PASS' : 'FAIL'}</span></td>
-        </tr>`).join('');
+      // Interactive Validation Table
+      function renderCheckTable(q = '') {
+        const rows = data.validation.filter(r => r.check.toLowerCase().includes(q.toLowerCase()));
+        document.getElementById('tbl-checks').innerHTML =
+          '<tr><th>Check</th><th>Pandas</th><th>DuckDB</th><th>Status</th></tr>' +
+          rows.map(r => `<tr>
+            <td>${r.check}</td>
+            <td>${r.pandas || '—'}</td>
+            <td>${r.duckdb || '—'}</td>
+            <td><span class="badge ${r.passed === 'True' ? 'ok' : 'flag'}">${r.passed === 'True' ? 'PASS' : 'FAIL'}</span></td>
+          </tr>`).join('');
+      }
+      document.getElementById('search-check').addEventListener('input', e => renderCheckTable(e.target.value));
+      renderCheckTable();
 
       // Answer Sheet
       document.getElementById('tbl-answers').innerHTML =
